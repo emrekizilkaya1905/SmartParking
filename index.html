@@ -3,22 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartParking Admin – Bootstrap-test</title>
+    <title>SmartParking Admin – Garageplan A</title>
     <!-- Load Bootstrap styles. -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
 <body>
-    <main class="container py-5">
-        <h1 class="h3 mb-3">SmartParking Admin</h1>
-        <!-- Test the Bootstrap button and collapse plugin. -->
-        <button type="button" class="btn btn-primary" data-bs-toggle="collapse"
-                data-bs-target="#test" aria-expanded="false" aria-controls="test">
-            Bootstrap Test
-        </button>
-        <div class="collapse" id="test">
-            <p class="alert alert-success mt-3">Bootstrap fungerar!</p>
+    <!-- Stack the navigation above the dashboard on small screens. -->
+    <div class="container-fluid">
+        <div class="row min-vh-100 align-content-start align-content-md-stretch">
+            <nav class="col-12 col-md-4 col-lg-3 col-xl-2 bg-dark text-white p-3" aria-label="Huvudmeny">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span class="fw-bold fs-5">SmartParking Admin</span>
+                    <button class="btn btn-outline-light d-md-none" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#menu" aria-controls="menu" aria-expanded="false">Meny</button>
+                </div>
+
+                <!-- Keep the menu visible on desktop. -->
+                <div class="collapse d-md-block" id="menu">
+                    <div class="nav nav-pills flex-column gap-2 mt-4" role="tablist" aria-label="Adminvyer" aria-orientation="vertical">
+                        <button class="nav-link text-start text-white active" id="overview-tab" data-bs-toggle="pill"
+                                data-bs-target="#overview" role="tab" aria-controls="overview" aria-selected="true">Översikt</button>
+                        <button class="nav-link text-start text-white" id="camera-tab" data-bs-toggle="pill"
+                                data-bs-target="#camera" role="tab" aria-controls="camera" aria-selected="false">Kameravyer</button>
+                        <button class="nav-link text-start text-white" id="price-tab" data-bs-toggle="pill"
+                                data-bs-target="#price" role="tab" aria-controls="price" aria-selected="false">Prisinställningar</button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="col-12 col-md-8 col-lg-9 col-xl-10 bg-body-tertiary p-4 p-lg-5">
+                <header class="border-bottom pb-3 mb-4">
+                    <h1 class="h3 fw-bold mb-0">Garageplan A – Status</h1>
+                </header>
+                <div class="tab-content">
+                    <section class="tab-pane active" id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+                        <h2 class="h5">Översikt</h2>
+                        <!-- Dashboard cards will go here. -->
+                    </section>
+                    <section class="tab-pane" id="camera" role="tabpanel" aria-labelledby="camera-tab" tabindex="0">
+                        <h2 class="h5">Kameravyer</h2>
+                        <p>Inga kameror är anslutna.</p>
+                    </section>
+                    <section class="tab-pane" id="price" role="tabpanel" aria-labelledby="price-tab" tabindex="0">
+                        <h2 class="h5">Prisinställningar</h2>
+                        <p>Inga priser har angetts.</p>
+                    </section>
+                </div>
+            </main>
         </div>
-    </main>
+    </div>
 
     <!-- Load Bootstrap components, including Modal. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
