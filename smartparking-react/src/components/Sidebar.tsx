@@ -1,25 +1,30 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
 const tabs = [
   { id: 'overview', label: 'Overview' },
   { id: 'camera', label: 'Camera views' },
   { id: 'price', label: 'Pricing settings' },
-] as const
+] as const;
 
-export type View = (typeof tabs)[number]['id']
+export type View = (typeof tabs)[number]['id'];
 
 type SidebarProps = {
-  active: View
-  onSelect: (view: View) => void
-}
+  active: View;
+  onSelect: (view: View) => void;
+};
 
 export default function Sidebar({ active, onSelect }: SidebarProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="bg-slate-950 p-4 text-white md:py-8" aria-label="Main navigation">
+    <nav
+      className="bg-slate-950 p-4 text-white md:py-8"
+      aria-label="Main navigation"
+    >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-lg font-bold tracking-tight">SmartParking Admin</span>
+        <span className="text-lg font-bold tracking-tight">
+          SmartParking Admin
+        </span>
         <button
           type="button"
           className="cursor-pointer rounded-lg border border-slate-500 px-3 py-2 hover:bg-slate-800 md:hidden"
@@ -32,7 +37,10 @@ export default function Sidebar({ active, onSelect }: SidebarProps) {
       </div>
 
       {/* Always show the sidebar on desktop. */}
-      <div id="menu" className={`mt-5 space-y-2 md:block ${open ? 'block' : 'hidden'}`}>
+      <div
+        id="menu"
+        className={`mt-5 space-y-2 md:block ${open ? 'block' : 'hidden'}`}
+      >
         {tabs.map(({ id, label }) => (
           <button
             key={id}
@@ -48,5 +56,5 @@ export default function Sidebar({ active, onSelect }: SidebarProps) {
         ))}
       </div>
     </nav>
-  )
+  );
 }
