@@ -2,13 +2,14 @@
 
 A responsive dashboard for parking staff on Level A. The **Overview** shows daily revenue, current occupancy, the five latest check-ins and parking spaces that need attention.
 
-![Desktop overview showing three statistics, five parking records and an open issue for space 14](./resultat.png)
+![Desktop overview showing three statistics, five parking records and an open issue for space 14](./smartparking-react/resultat.png)
 
 ## Run locally
 
-From the `smartparking-react` directory, use Node.js and npm to install the locked dependencies and start Vite.
+From the repository root, use Node.js and npm to install the locked dependencies and start Vite.
 
 ```sh
+cd smartparking-react
 npm ci
 npm run dev
 ```
@@ -63,7 +64,7 @@ App
 
 Try **Mark as resolved** next to Space 14. The dialog opens with focus on **Close**.
 
-![Confirmation dialog asking whether to mark space 14 as repaired](./confirmation.png)
+![Confirmation dialog asking whether to mark space 14 as repaired](./smartparking-react/confirmation.png)
 
 1. **Close** or **Escape** dismisses the dialog and returns focus to the original button. The issue stays open.
 2. **Confirm** calls `onConfirm`. The report passes its fault ID to `DashboardContent`, which moves focus to **Open issues** because the original button is about to disappear.
@@ -75,7 +76,7 @@ This demo uses sample data. Reloading the page restores the original issue becau
 
 On small screens, **Menu** expands the navigation above the dashboard. Cards stack vertically. When the table needs more room, it scrolls horizontally within its own panel.
 
-<img src="./responsive.png" width="320" alt="Mobile dashboard with the navigation expanded, stacked cards, recent check-ins and the issue for space 14">
+<img src="./smartparking-react/responsive.png" width="320" alt="Mobile dashboard with the navigation expanded, stacked cards, recent check-ins and the issue for space 14">
 
 ## Accessibility checks
 
