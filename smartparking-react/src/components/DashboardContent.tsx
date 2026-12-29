@@ -1,3 +1,4 @@
+import ParkingTable from './ParkingTable'
 import StatCard from './StatCard'
 import type { View } from './Sidebar'
 
@@ -16,6 +17,7 @@ export default function DashboardContent({ active }: DashboardContentProps) {
           <StatCard title="Current occupancy" value="87%" />
           <StatCard title="Reported spaces" value="1" badge="Action required" />
         </div>
+        <ParkingTable />
       </section>
       <section id="camera" aria-labelledby="camera-tab" hidden={active !== 'camera'}>
         <h2 className="text-xl font-semibold">Camera views</h2>
